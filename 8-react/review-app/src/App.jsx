@@ -1,39 +1,48 @@
-import React, { use } from 'react'
+import { useState } from "react";
+import Header from "./components/Header";
+import FeedbackList from "./components/FeedbackList";
+
 
 const App = () => {
 
-  const name = "javid";
 
-  const users = [
-    {id:1, text:"User 1"},
-    {id:2, text:"User 2"},
-    {id:3, text:"User 3"},
-  ]
+  // const [name, setName] = useState("Jagan");
 
-  const loading = false;
+  // const changeName = () => {
 
-  if(loading) return <h1>Loading ...</h1>
+  //   setName("Javid");
+  // }
 
-  const showUser = true;
-
+  const [feedback, setFeedback]= useState([
+    {
+      id:1,
+      text:"This is a sample text 1",
+    },
+    {
+      id:2,
+      text:"This is a sample text 2",
+    },
+    {
+      id:3,
+      text:"This is a sample text 3",
+    }
+  ])
 
   return (
     <div>
-      <h1>{name}</h1>
-      <h2>{5 + 5}</h2>
+      <Header/>
 
-      <h3>users length {users.length}</h3>
+      <div className="container">
+          <FeedbackList/>
+      </div>
 
-      {showUser ? ( <ul>
-        {users.map((user) => (
-          <li key={user.id}>{user.text}</li>
-        ))}
-      </ul>) : null}
-
+     
+      
     </div>
   )
 }
 
-
-
 export default App
+
+
+
