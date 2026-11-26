@@ -1,13 +1,15 @@
-import React from 'react'
+import FeedbackItem from "../components/FeedbackItem"
 
-const FeedbackList = () => {
+const FeedbackList = ({feedback, deleteItem}) => {
+
+
+  if(feedback.length === 0) return <h3>There is no items</h3>
+
   return (
     <div>
-      <p>FeedbackList</p>
-
-      <ul>
-        <li>Item 1</li>
-      </ul>
+          {feedback.map((item) => (
+            <FeedbackItem key={item.id} item={item} deleteItem={deleteItem}/>
+          ))}
     </div>
   )
 }

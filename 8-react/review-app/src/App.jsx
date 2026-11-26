@@ -26,14 +26,22 @@ const App = () => {
       id:3,
       text:"This is a sample text 3",
     }
-  ])
+  ]);
+
+
+  const deleteFeedback = (id) => {
+    // setFeedback(feed)
+
+    setFeedback(feedback.filter(item => item.id !== id));
+  }
+
 
   return (
     <div>
       <Header/>
 
       <div className="container">
-          <FeedbackList/>
+          <FeedbackList feedback={feedback} deleteItem={deleteFeedback}/>
       </div>
 
      
