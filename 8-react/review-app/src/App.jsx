@@ -1,6 +1,8 @@
 import { useState } from "react";
 import Header from "./components/Header";
 import FeedbackList from "./components/FeedbackList";
+import FeedbackForm from "./components/FeedbackForm";
+import Card from "./components/sharder/Card";
 
 
 const App = () => {
@@ -28,6 +30,12 @@ const App = () => {
     }
   ]);
 
+  const addFeedback = (newFeedback) => {
+    // console.log(newFeedback);
+    setFeedback([newFeedback, ...feedback]);
+  }
+
+
 
   const deleteFeedback = (id) => {
     // setFeedback(feed)
@@ -41,11 +49,9 @@ const App = () => {
       <Header/>
 
       <div className="container">
+          <FeedbackForm handleAdd={addFeedback}/>
           <FeedbackList feedback={feedback} deleteItem={deleteFeedback}/>
-      </div>
-
-     
-      
+      </div>      
     </div>
   )
 }
