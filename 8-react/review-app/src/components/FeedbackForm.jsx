@@ -1,10 +1,15 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { v4 as uuidv4 } from 'uuid';
 import Card from "./sharder/Card";
 import Button from "./sharder/Button";
+import FeedbackContext from "../context/FeedbackContext";
 
 
-const FeedbackForm = ({handleAdd}) => {
+
+const FeedbackForm = () => {
+
+  const {addFeedback} = useContext(FeedbackContext);
+
   const [text, setText] = useState("");
   const [btnDisable, setBtnDisable] = useState(true);
   const [message, setMessage] = useState("");
@@ -36,7 +41,7 @@ const FeedbackForm = ({handleAdd}) => {
         text:text
     }
 
-    handleAdd(newFeedback);
+    addFeedback(newFeedback);
 
     setText("");
 
