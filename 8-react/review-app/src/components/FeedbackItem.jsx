@@ -8,7 +8,7 @@ import FeedbackContext from "../context/FeedbackContext";
 const FeedbackItem = ({item}) => {
 
 
-  const {deleteFeedback} = useContext(FeedbackContext);
+  const {editFeedback, deleteFeedback} = useContext(FeedbackContext);
 
     
   return (
@@ -19,7 +19,7 @@ const FeedbackItem = ({item}) => {
           <div>
 
             <div className="edit">
-                <FaEdit onClick={() => console.log("Edit")}/>
+                <FaEdit onClick={() => editFeedback(item)}/>
             </div>
 
             <div className="delete">

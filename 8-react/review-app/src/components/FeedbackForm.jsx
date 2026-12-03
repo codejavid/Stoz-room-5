@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { v4 as uuidv4 } from 'uuid';
 import Card from "./sharder/Card";
 import Button from "./sharder/Button";
@@ -8,7 +8,7 @@ import FeedbackContext from "../context/FeedbackContext";
 
 const FeedbackForm = () => {
 
-  const {addFeedback} = useContext(FeedbackContext);
+  const {addFeedback,feedbackEdit, updateFeedback} = useContext(FeedbackContext);
 
   const [text, setText] = useState("");
   const [btnDisable, setBtnDisable] = useState(true);
@@ -32,20 +32,54 @@ const FeedbackForm = () => {
     setText(trimmedText);
   };
 
+  // const handleSubmit = (e) => {
+
+  //   e.preventDefault();
+
+  //   const newFeedback = {
+  //       id:uuidv4(),
+  //       text:text
+  //   }
+
+   
+
+  //   if(feedbackEdit.edit === true){
+  //     updateFeedback(feedbackEdit.edit.id, newFeedback)
+  //   }else{
+  //     addFeedback(newFeedback);
+  //   }
+
+    
+
+  //   setText("");
+
+  // }
+
   const handleSubmit = (e) => {
+  e.preventDefault();
 
-    e.preventDefault();
+      const newFeedback = {
+        text: text, // Avoid overwriting the existing item's id with a new uuid on edit
+      };
 
-    const newFeedback = {
-        id:uuidv4(),
-        text:text
+      if (feedbackEdit.edit === true) {
+        updateFeedback(feedbackEdit.item.id, newFeedback);
+      } else {
+        addFeedback({ id: uuidv4(), ...newFeedback });
+      }
+
+      setText("");
+      setBtnDisable(true);
+};
+
+  useEffect(() => {
+    
+    if(feedbackEdit.edit === true){
+      setBtnDisable(false);
+      setText(feedbackEdit.item.text)
     }
 
-    addFeedback(newFeedback);
-
-    setText("");
-
-  }
+  }, [feedbackEdit]);
 
   return (
     <Card>
