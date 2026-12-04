@@ -1,16 +1,12 @@
-import { useEffect, useState } from "react";
+
 import Header from "./components/Header";
 import FeedbackList from "./components/FeedbackList";
 import FeedbackForm from "./components/FeedbackForm";
-
+import { Routes, Route } from "react-router-dom";
+import Blog from "./pages/Blog"
+import About from "./pages/About"
 
 const App = () => {
-
-  // const [count, setCount] = useState(1);
-
-  // useEffect(() => {
-  //   console.log("Hello");
-  // }, [count]);
 
   return (
     <div>
@@ -18,9 +14,20 @@ const App = () => {
 
       <div className="container">
 
-           <button onClick={() => setCount(count + 1)}>Click</button>
-          <FeedbackForm/>
-          <FeedbackList/>
+         <Routes>
+            <Route path="/" element={
+              <>
+               <FeedbackForm/>
+               <FeedbackList/>
+              </>
+            }/>
+            <Route path="/blog" element={
+               <Blog/>
+            }/>
+            <Route path="/about" element={
+               <About/>
+            }/>
+         </Routes>
       </div>      
     </div>
   )

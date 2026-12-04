@@ -1,3 +1,6 @@
+import { Link } from "react-router-dom";
+
+
 
 const Header = ({text="Review app",bgColor="#333333", textColor="#ffffff"}) => {
  
@@ -7,9 +10,12 @@ const Header = ({text="Review app",bgColor="#333333", textColor="#ffffff"}) => {
         color:textColor
     }}>
         <div className="container">
-            <div>
-                <h1>{text}</h1>
-            </div>
+            <div className="d-flex">
+                    <Link to="/" href="/"><h1>{text}</h1></Link>
+
+                    <Link to="/blog" href="/blog">Blog</Link>
+                    <Link to="/about" href="/about">about</Link>
+                </div>
         </div>
     </header>
   )

@@ -47,21 +47,60 @@ export const FeedbackProvider = ({ children }) => {
 
   // 1 state
 
-  const addFeedback = (newFeedback) => {
+  const addFeedback = async (newFeedback) => {
     // console.log(newFeedback);
-    setFeedback([newFeedback, ...feedback]);
+
+    try{
+
+        const response = await axios.post("https://6b1186a61d9340df4e970441.mockapi.io/api/v1/todo",newFeedback,{
+          headers:{
+            "Content-Type":"application/json"
+          }
+        })
+
+        setFeedback([response.data, ...feedback]);
+
+    }catch(error){
+        console.log(error)
+    }
+    
   }
 
 
-  const deleteFeedback = (id) => {
-      // console.log(id);
-      setFeedback(feedback.filter(item => item.id !== id));
+  const deleteFeedback = async(id) => {
+      console.log(id);
+
+      try{
+
+        await axios.delete(`https://6b1186a61d9340df4e970441.mockapi.io/api/v1/todo/${id}`)
+
+        setFeedback(feedback.filter(item => item.id !== id));
+
+    }catch(error){
+        console.log(error)
+    }
+     
   }
 
-  const updateFeedback = (id, updItem) => {
-      setFeedback(
-        feedback.map((item) => (item.id === id ? { ...item, ...updItem } : item))
-      );
+  const updateFeedback = async(id, updItem) => {
+
+       try{
+
+          const response = await axios.put(`https://6b1186a61d9340df4e970441.mockapi.io/api/v1/todo/${id}`,updItem,{
+            headers:{
+              "Content-Type":"application/json"
+            }
+          })
+
+        setFeedback(
+          feedback.map((item) => (item.id === id ? { ...item,  ...response.data} : item))
+        );
+
+        }catch(error){
+            console.log(error)
+        }
+
+     
 
       // Exit edit mode after saving
       setFeedbackEdit({
