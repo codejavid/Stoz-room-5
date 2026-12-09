@@ -1,44 +1,25 @@
 import express from "express";
-import mongoose from 'mongoose';
+import connectDB from "./config/db.js"
+import authRoutes from "./routes/authRoutes.js";
 
-
-const connectDB = async () => {
-    try{
-
-        const conn = await mongoose.connect("mongodb://127.0.0.1:27017");
-        console.log(`MongoDb Conneted ${conn.connection.host}`)
-
-    }catch(error){
-        console.log("error");
-    }
-}
 
 connectDB();
 
 
-const userSchema = new mongoose.Schema({
-    name:{
-        type:String,
-        required:true
-    },
-    email:{
-        type:String,
-        required:true,
-        unique:true
-    },
-    password:{
-        type:String,
-        required:true
-    }
-})
 
 const app = express();
+
+// Middleware
+app.use(express.json());
 
 app.get("/health", (req, res) => {
     res.json({
         msg:"Hello"
     })
 })
+
+app.use("/api/auth", authRoutes);
+
 
 const PORT = 3000;
 
