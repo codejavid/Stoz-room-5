@@ -2,6 +2,11 @@
 import User from "../models/User.js";
 
 
+// JWT Token
+
+// @desc Register user
+// @route POST /api/auth/register
+
 export const registerUser = async(req, res) => {
 
     try{
@@ -34,6 +39,54 @@ export const registerUser = async(req, res) => {
         
     }catch(error){
         console.log("error");
+    }
+
+}
+
+
+// @desc Login user
+// @route POST /api/auth/login
+
+export const loginUser = async(req, res) => {
+
+    try{
+
+        const { email, password } = req.body;
+
+        const user = await User.findOne({ email });
+
+        if(user && await user.matchPassword(password)){
+        
+            res.status(200).json({
+                _id:user._id,
+                name:user.name,
+                email:user.email,
+                isAdmin:user.isAdmin
+            })
+
+        }else{
+            return res.status(401).json({message:"Invaild email or password"});
+        }
+        
+    }catch(error){
+        console.log("error");
+    }
+
+}
+
+
+// @desc Get user profile
+// @route POST /api/auth/profile
+
+export const getUserProfile = async(req, res) => {
+
+     try{
+
+       const user = await User.findById("6b1abbceda679001d27e3358").select("-password");
+       res.json(user);
+        
+    }catch(error){
+        console.log(error);
     }
 
 }
