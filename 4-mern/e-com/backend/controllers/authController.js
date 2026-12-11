@@ -1,8 +1,17 @@
 
 import User from "../models/User.js";
+import jwt from "jsonwebtoken";
 
 
 // JWT Token
+
+const generateToken = (id) => {
+
+    return jwt.sign({id}, process.env.JWT_SECRET, {
+        expiresIn:"30d"
+    })
+
+}
 
 // @desc Register user
 // @route POST /api/auth/register
@@ -32,13 +41,14 @@ export const registerUser = async(req, res) => {
                 _id:user._id,
                 name:user.name,
                 email:user.email,
+                token:generateToken(user._id)
             })
         }else{
             return res.status(400).json({message:"Invaild user data"});
         }
         
     }catch(error){
-        console.log("error");
+        console.log(error.message);
     }
 
 }
@@ -61,7 +71,8 @@ export const loginUser = async(req, res) => {
                 _id:user._id,
                 name:user.name,
                 email:user.email,
-                isAdmin:user.isAdmin
+                isAdmin:user.isAdmin,
+                token:generateToken(user._id)
             })
 
         }else{
