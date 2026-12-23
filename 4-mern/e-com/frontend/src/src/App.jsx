@@ -7,13 +7,12 @@ import AdminDashboard from "./pages/AdminDashboard";
 import NotFound from "./pages/NotFound";
 import Navbar from "./components/Navbar";
 
-import { AuthProvider } from "./contexts/AuthContext";
+
 
 const App = () => {
   return (
     <div className="min-h-screen bg-gray-100">
       <Navbar/>
-      <AuthProvider>
         <Routes>
           <Route path="/" element={<Homepage />} />
           <Route path="/cart" element={<CartPage />} />
@@ -22,7 +21,6 @@ const App = () => {
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </AuthProvider>
     </div>
   );
 };
