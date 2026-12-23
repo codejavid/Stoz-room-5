@@ -87,13 +87,15 @@ export const loginUser = async(req, res) => {
 
 
 // @desc Get user profile
-// @route POST /api/auth/profile
+// @route GET /api/auth/profile
 
 export const getUserProfile = async(req, res) => {
 
+    console.log(req);
+
      try{
 
-       const user = await User.findById("6b1abbceda679001d27e3358").select("-password");
+       const user = await User.findById(req.user._id).select("-password");
        res.json(user);
         
     }catch(error){
